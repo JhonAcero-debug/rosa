@@ -1,0 +1,24 @@
+PROMPT PARA OTRA IA (pegar tal cual)
+
+Diseña en SVG editable para Adobe Illustrator la página web de un "Catálogo de oficios de playa" (Bocagrande y El Laguito, Cartagena de Indias). Prototipo con datos ficticios.
+
+TAMAÑO: lienzo de escritorio de 1440 px de ancho (alto libre, aprox. 4700 px). Margen lateral de 120 px, columna útil de 1200 px. Además: ventana de perfil de 760 px de ancho y panel "Mi lista" de 440 px de ancho.
+
+PALETA (solo estos colores y sus degradados):
+Naranja #FF6C1A · Ámbar #FF9525 · Arena #FFC66C · Crema #FBEAE0 (fondo) · Cielo #B2D8E5 · Turquesa #00D6D7 · Marino #006182 · Tinta de texto #02405A · Blanco #FFFFFF.
+
+TIPOGRAFÍA: Montserrat. Títulos ExtraBold 800 (tracking -2 a -3), subtítulos SemiBold 600, texto Regular 400 o Light 300. Texto como texto vivo, no convertido a curvas.
+
+ESTILO: playero, luminoso y amable. Nada plano: botones y círculos con degradado vertical, brillo suave arriba y sombra suave abajo. Tarjetas blancas con esquinas de 26 px y sombra. Íconos en insignias circulares con degradado (naranja, ámbar, turquesa, marino), brillo y glifo blanco. Ilustraciones dentro de círculos, con escena de playa (cielo, sol, mar turquesa, arena), sin personas.
+
+SECCIONES, EN ORDEN:
+1. Barra superior: logo y nombre, botones EN / Letra grande / Alto contraste, botón naranja "Mi lista".
+2. Hero con cielo, mar y arena: título "Catálogo de oficios de playa", subtítulo, botón "Ver el catálogo" y cuatro círculos (trenzas, masajes, comida, sombra).
+3. "Elige con calma.": tres pasos numerados (Mira, Arma tu lista, Acuerda en la playa).
+4. "Los oficios": buscador, filtro de zona, orden, chips por oficio y cuadrícula de 4 columnas con 8 tarjetas de perfil ficticio (ilustración del oficio, etiqueta del oficio, nombre, zona, horario, idiomas, caja ámbar "Precio de referencia desde", botón "Ver perfil" y corazón).
+5. "Un precio de referencia, acordado.": tabla de rangos por oficio (valores ficticios) y cuatro compromisos con ícono: Consentimiento, Derechos, Accesibilidad, Seguridad.
+6. Sección marino oscuro "Papel con fibra de sargazo.", "Súmate al piloto" (Vendedores, Hoteles, Marcas aliadas) y nota: herramienta voluntaria, no regula la playa.
+7. Ventana de perfil: ilustración, nombre, bio, zona/horario/idiomas, servicios con − y +, total de referencia, QR y "Copiar enlace".
+8. Panel "Mi lista": servicios elegidos, guardados, total, copiar resumen, WhatsApp, vaciar.
+
+REGLAS: capas con nombres claros (Hero, Pasos, Catalogo, Tarjeta-1…), cada tarjeta y botón agrupados, sin fotos de personas, sin logos de terceros, nombres y precios marcados como ficticios.
