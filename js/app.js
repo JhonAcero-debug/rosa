@@ -80,7 +80,11 @@
   function fav(id){
     var i=S.favs.indexOf(id);
     if(i<0){S.favs.push(id);toast(t('Guardado en Mi lista','Saved to My list'));}else S.favs.splice(i,1);
-    save();render();updCount();if(isDrawerOpen())drawer(true);
+    save();syncHearts();updCount();if(isDrawerOpen())drawer(true);
+  }
+  /* Cambia solo los corazones, sin volver a dibujar (ni animar) las tarjetas */
+  function syncHearts(){
+    document.querySelectorAll('#grid [data-fav]').forEach(function(b){b.setAttribute('aria-pressed',S.favs.indexOf(b.dataset.fav)>-1);});
   }
 
   function ptable(){
@@ -186,7 +190,7 @@
     if(cp){
       cp.onclick=function(){copy(summary(),t('Resumen copiado','Summary copied'));};
       $('#dwa').href='https://wa.me/?text='+encodeURIComponent(summary());
-      $('#dcl').onclick=function(){S.sel={};S.favs=[];save();render();updCount();drawer(true);};
+      $('#dcl').onclick=function(){S.sel={};S.favs=[];save();syncHearts();updCount();drawer(true);};
     }
     if(open)$('#dx').focus();
   }
