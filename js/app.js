@@ -55,12 +55,15 @@
     return r;
   }
 
+  var lastKey=null;
   function render(){
     var r=list();
+    /* La animación de entrada solo corre cuando cambian las tarjetas que se muestran */
+    var key=r.map(function(p){return p.id;}).join(','),anim=key!==lastKey;lastKey=key;
     $('#count').textContent=r.length?t(r.length+' perfil'+(r.length>1?'es':''),r.length+' profile'+(r.length>1?'s':'')):'';
     $('#grid').innerHTML=r.length?r.map(function(p,i){
       var fav=S.favs.indexOf(p.id)>-1;
-      return '<article class="card" style="animation-delay:'+(i*60)+'ms">'+
+      return '<article class="card'+(anim?'':' still')+'" style="animation-delay:'+(i*60)+'ms">'+
         '<div class="ill">'+ill(p.of)+'</div>'+
         '<span class="tag">'+ofn(p.of)+'</span>'+
         '<h3>'+esc(p.name)+'</h3>'+
