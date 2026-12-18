@@ -227,5 +227,7 @@
   }
 
   apply();
-  if(location.hash&&P(location.hash.slice(1)))openP(location.hash.slice(1));
+  function fromHash(){var id=location.hash.slice(1);if(id&&P(id))openP(id);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
 })();
