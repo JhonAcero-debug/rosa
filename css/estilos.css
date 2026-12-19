@@ -79,6 +79,7 @@ html[data-hc=on] .hero{background:#fff}
 html[data-hc=on] .hero .sun{display:none}
 .hero h1{position:relative;font-weight:800;font-size:clamp(2.6rem,6.4vw,5.75rem);letter-spacing:-.033em;line-height:1.04;margin:0 auto}
 .hero .lead{position:relative;font-size:clamp(1.05rem,1.7vw,1.5rem);max-width:60rem;margin:1.6rem auto 0;line-height:1.4}
+.hero .lead b{display:inline-block;margin-top:.5rem;font-weight:800;color:var(--ink)}
 .hero .cta{margin-top:2.2rem;height:58px;padding:0 2.4rem;font-size:1.1875rem}
 .beach{position:relative;height:260px;margin-top:10px}
 .beach svg.bg{position:absolute;inset:0;width:100%;height:100%}
@@ -150,46 +151,6 @@ html[data-hc=on] .price::before{display:none}
 .empty h3{font-size:1.6rem;margin-bottom:.5rem}
 .card.still{animation:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-/* Precios y compromisos */
-.prices .lead{font-size:1.25rem;max-width:38rem;margin:1.6rem auto 0}
-.ptable{max-width:860px;margin:48px auto 0}
-.ptable .r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:2px solid rgba(2,64,90,.25)}
-.ptable .r.h{border-bottom:3px solid var(--ink);padding:0 0 10px;font-size:.875rem;font-weight:600;letter-spacing:.14em}
-.ptable .of{display:flex;align-items:center;gap:14px;font-weight:600;font-size:1.25rem}
-.ptable .of svg{width:44px;height:44px;border-radius:50%;background:rgba(178,216,229,.5)}
-.ptable b{font-weight:800;font-size:1.25rem;text-align:right}
-.comp{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:72px}
-.comp .i{text-align:center}
-.comp svg{width:72px;height:72px;margin:0 auto 18px}
-.comp h3{font-weight:600;font-size:1.25rem;letter-spacing:.02em;margin-bottom:.6rem}
-.comp p{margin:0 auto;max-width:15rem;font-size:.9375rem}
-
-/* Sección oscura: papel y piloto */
-.dark{position:relative;background:linear-gradient(#02405A,#006182) 0 38px/100% calc(100% - 38px) no-repeat,var(--crema);color:var(--crema);padding-top:120px;padding-bottom:56px;overflow:hidden}
-.dark .wave{position:absolute;left:0;top:0;width:100%;height:40px}
-html[data-hc=on] .dark{background:#000}
-html[data-hc=on] .dark .wave,html[data-hc=on] .dark .bubbles{display:none}
-.dark .bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dark .wrap{position:relative}
-.dark .circ{width:226px;height:226px;margin:0 auto 40px;border-radius:50%;background:#fff;padding:10px;box-shadow:0 0 0 10px rgba(178,216,229,.25)}
-.dark .circ svg{width:100%;height:100%}
-.dark .h2{color:var(--crema)}
-.dark .txt{max-width:44rem;margin:1.8rem auto 0;font-size:1.25rem;line-height:1.4}
-.dark h3{font-weight:800;font-size:clamp(1.8rem,3vw,2.5rem);margin-top:64px;letter-spacing:-.02em}
-.join{display:grid;grid-template-columns:repeat(3,270px);justify-content:center;gap:30px;margin-top:36px}
-.join button{background:rgba(255,255,255,.08);border:2px solid var(--crema);color:var(--crema);border-radius:20px;min-height:92px;padding:14px;font-weight:600;font-size:1.25rem;letter-spacing:.02em}
-.join button small{display:block;font-weight:400;font-size:.9375rem;color:#CFE9F2;letter-spacing:0;margin-top:.2rem}
-.join button[aria-pressed=true]{background:var(--crema);color:var(--tinta)}
-.join button[aria-pressed=true] small{color:var(--tinta)}
-.form{max-width:460px;margin:32px auto 0;display:none;text-align:left}
-.form.on{display:block}
-.form label{display:block;font-weight:600;font-size:.9rem;margin:1rem 0 .35rem}
-.form input{width:100%;height:50px;padding:0 1.2rem;border:2px solid var(--crema);border-radius:999px;background:rgba(255,255,255,.08);color:var(--crema)}
-.form .pill{width:100%;height:50px;margin-top:1.3rem}
-.form .note{color:#CFE9F2}
-.pilot{margin:40px 0 0;font-size:1rem;font-weight:600}
-footer.foot{margin-top:40px;font-size:.875rem;color:#CFE9F2}
 
 /* Botón flotante Mi lista (aparece al bajar) */
 .fab{position:fixed;right:20px;bottom:20px;z-index:20;height:52px;padding:0 1.4rem;font-size:1rem;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
@@ -271,8 +232,6 @@ html[data-hc=on] .drawer{border-left:3px solid #000}
   .hero .sun{width:160px;height:160px;top:10px;right:-30px}
   .hero .sun::after{width:100px;height:100px}
   .grid{grid-template-columns:repeat(2,1fr)}
-  .comp{grid-template-columns:repeat(2,1fr);row-gap:48px}
-  .join{grid-template-columns:repeat(3,1fr)}
   .beach{height:auto;padding-bottom:40px}
   .beach .row{flex-wrap:wrap;gap:16px;padding:20px 16px 0}
   .beach .circ{width:150px;height:150px;padding:6px}
@@ -291,12 +250,7 @@ html[data-hc=on] .drawer{border-left:3px solid #000}
   .chips{gap:10px}
   .chip{height:46px;font-size:.9375rem}
   .chip svg{width:32px;height:32px}
-  .comp{grid-template-columns:1fr}
-  .join{grid-template-columns:1fr}
   .beach .circ{width:128px;height:128px}
-  .ptable .of{font-size:1rem}
-  .ptable b{font-size:.95rem}
-  .ptable .of svg{width:36px;height:36px}
   .dh{padding:16px 20px 4px}
   .db{padding:8px 20px 24px}
   .db .head{gap:16px}

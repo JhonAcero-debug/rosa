@@ -1,4 +1,4 @@
-/* Catálogo de oficios de playa — lógica de la página */
+/* Catálogo de vendedores — lógica de la página */
 (function(){
   var DATA=window.DATA;
   var $=function(s){return document.querySelector(s);};
@@ -30,11 +30,11 @@
     h.dataset.l=S.l;h.lang=S.l;h.dataset.big=S.big?'on':'off';h.dataset.hc=S.hc?'on':'off';
     $('#bLangT').textContent=S.l==='es'?'EN':'ES';
     $('#bBig').setAttribute('aria-pressed',!!S.big);$('#bHc').setAttribute('aria-pressed',!!S.hc);
-    $('#q').placeholder=t('Buscar por nombre, oficio o servicio','Search by name, trade or service');
+    $('#q').placeholder=t('Buscar por nombre, producto o servicio','Search by name, product or service');
     $('#zone').innerHTML='<option value="all">'+t('Todas las zonas','All areas')+'</option><option>Bocagrande</option><option>El Laguito</option>';$('#zone').value=S.zone;
     $('#sort').innerHTML='<option value="name">'+t('Orden: nombre','Sort: name')+'</option><option value="low">'+t('Precio: menor a mayor','Price: low to high')+'</option><option value="high">'+t('Precio: mayor a menor','Price: high to low')+'</option>';$('#sort').value=S.sort;
-    document.title=t('Catálogo de oficios de playa · Bocagrande y El Laguito','Beach trades catalog · Bocagrande and El Laguito');
-    chips();render();ptable();updCount();
+    document.title=t('Catálogo de vendedores · Bocagrande y El Laguito','Vendor catalog · Bocagrande and El Laguito');
+    chips();render();updCount();
   }
 
   function chips(){
@@ -90,15 +90,6 @@
     document.querySelectorAll('#grid [data-fav]').forEach(function(b){b.setAttribute('aria-pressed',S.favs.indexOf(b.dataset.fav)>-1);});
   }
 
-  function ptable(){
-    var rows=Object.keys(DATA.of).map(function(k){
-      var ps=DATA.prof.filter(function(p){return p.of===k;});
-      var lo=Math.min.apply(null,ps.map(from));
-      var hi=Math.max.apply(null,[].concat.apply([],ps.map(function(p){return p.serv.map(function(s){return s.p;});})));
-      return '<div class="r"><span class="of">'+ill(k)+ofn(k)+'</span><b>'+cop(lo).replace(' COP','')+' '+t('a','to')+' '+cop(hi)+'</b></div>';
-    }).join('');
-    $('#ptable').innerHTML='<div class="r h"><span>'+t('OFICIO','TRADE')+'</span><span>'+t('VALORES ILUSTRATIVOS','ILLUSTRATIVE VALUES')+'</span></div>'+rows;
-  }
 
   function sub(id){var n=0,s=S.sel[id]||{};for(var i in s)n+=Math.max(0,s[i])*P(id).serv[i].p;return n;}
   function total(){var n=0;for(var id in S.sel)n+=sub(id);return n;}
@@ -152,7 +143,7 @@
     });
   }
   function summary(){
-    var o=t('Mi lista · Catálogo de oficios de playa (prototipo, valores ficticios)','My list · Beach trades catalog (prototype, fictional values)')+'\n';
+    var o=t('Mi lista · Catálogo de vendedores (prototipo, valores ficticios)','My list · Vendor catalog (prototype, fictional values)')+'\n';
     for(var id in S.sel){
       var p=P(id);o+='\n'+p.name+' · '+ofn(p.of)+' · '+p.zona+'\n';
       for(var i in S.sel[id]){var s=p.serv[i];o+='  '+S.sel[id][i]+' × '+sname(s)+' — '+cop(s.p*S.sel[id][i])+'\n';}
@@ -216,17 +207,6 @@
   $('#q').oninput=function(e){S.q=e.target.value;render();};
   $('#zone').onchange=function(e){S.zone=e.target.value;render();};
   $('#sort').onchange=function(e){S.sort=e.target.value;render();};
-  $('#join').querySelectorAll('button').forEach(function(b){b.onclick=function(){
-    $('#join').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
-    $('#form').classList.add('on');$('#fn').focus();
-  };});
-  $('#form').onsubmit=function(e){
-    e.preventDefault();
-    if(!$('#fn').value.trim()){$('#fn').focus();return toast(t('Escribe tu nombre','Please enter your name'));}
-    toast(t('¡Gracias! Interés registrado (demo, no se envía)','Thanks! Interest registered (demo, not sent)'));
-    e.target.reset();$('#form').classList.remove('on');
-    $('#join').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
-  };
 
   /* Botón flotante: aparece cuando la barra superior sale de la vista */
   if('IntersectionObserver' in window){
